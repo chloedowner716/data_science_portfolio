@@ -1,0 +1,76 @@
+---
+title: "Flying in New York City"
+author: "Chloe Downer"
+date: '9/30/26'
+output:
+  html_document:
+    theme: flatly
+    toc: yes
+    toc_float: yes
+    code_download: yes
+  pdf_document:
+    toc: yes
+---
+
+```{r,  echo = FALSE, warning = FALSE, message = FALSE}
+# Load any R Packages you may need using the library function
+library(visdat)
+library(dplyr)
+```
+
+```{r, echo = FALSE, warning = FALSE, message = FALSE}
+# Load any datasets you may need
+library(nycflights13)
+```
+
+
+# Introduction
+
+The *Flights* data set comes from the nycflights13 R package, which can be found at [linked phrase](https://cran.r-project.org/web/packages/nycflights13/index.html), and it can be described as the airline on-time data for all flights departing New York City in 2013.
+
+# Exploring the *Visdat* Package
+
+The R package *Visdat* helps researchers visualize a data set by displaying the variables in a data frame. This allows the viewer to identify problems, missing data, or unexpected patterns that would not be as clear in the raw data.
+
+## Functions
+
+This blog will discuss three specific functions within the stated package, including functions: vis_dat(), vis_miss(), and vis_cor()
+
+### Vis_Dat()
+
+The vis_dat() function allows the user to visualize a data frame by displaying the classes of the columns and displaying the missing data.
+
+```{r, echo = FALSE, warning = FALSE, message = FALSE}
+july_flights <- filter(flights, month==7) |> 
+  select(carrier, dep_delay, arr_delay, air_time)
+vis_dat(july_flights)
+```
+
+### Vis_miss()
+
+The vis_miss() function allows the user to further explore the missing data, giving percentages of the missing and present data.
+
+```{r, echo = FALSE, warning = FALSE, message = FALSE}
+vis_miss(july_flights)
+```
+
+### Vis_Cor()
+
+The vis_cor() function allows for easy plotting of data correlations.
+
+```{r, echo = FALSE, warning = FALSE, message = FALSE}
+numeric_july <- select(july_flights, where(is.numeric))
+vis_cor(numeric_july)
+```
+ 
+# Sources & Citations
+
+Tierney, Nicholas. "Visdat: Visualising Whole Data Frames." Journal of Open Source Software, 2017, p. 355, [linked phrase](https://cran.r-project.org/web/packages/visdat/index.html)
+
+Tierney, Nicholas. "Preliminary Visualisation of Data" rOpenSci, 2026, [linked phrase](https://docs.ropensci.org/visdat/)
+
+# Reflection
+
+The vis_miss() function is a function that I can see myself utilizing in the future. I find it to be extremely helpful in expressing how much data is missing in a datasat, allowing the user to decide if the data available works for their research.
+
+While exploring the functions, I struggled with the size of the dataset. Because there is 336,000 rows and 19 columns, it overwhelms certain functions, not allowing them to work.
